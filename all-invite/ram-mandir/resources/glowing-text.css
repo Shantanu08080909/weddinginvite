@@ -1,0 +1,6 @@
+/* Layout stays anchored to its artwork; reveal the text itself once. */
+.scene .reveal[data-scroll-motion="section"] {opacity:1;transform:none;will-change:auto;}
+.ls-fade-up {opacity:0;transform:translate3d(0,24px,0);}
+.ls-fade-up.ls-fade-up-visible {animation:ram-text-fade-up 650ms cubic-bezier(.22,.61,.36,1) var(--fade-up-delay,0ms) both;}
+@keyframes ram-text-fade-up {from{opacity:0;transform:translate3d(0,24px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@media(prefers-reduced-motion:reduce){.ls-fade-up,.ls-fade-up.ls-fade-up-visible {opacity:1;transform:none;animation:none;}}

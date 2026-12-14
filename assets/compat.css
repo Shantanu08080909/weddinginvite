@@ -1,0 +1,60 @@
+/* Phone compatibility: fallbacks for older iPhones (iOS 14 to 15.3) and older
+   Android Chrome / WebView. Current browsers render exactly as before. */
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+a, button { -webkit-tap-highlight-color: transparent; }
+/* phone number: a plain text link inside the contact line, not a second button */
+.rsvp-card .rsvp-contact { letter-spacing: 0 !important; }
+.rsvp-card .rsvp-contact a,
+.rsvp-card .rsvp-contact a:hover {
+  display: inline;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  transform: none;
+  color: #165d3b;
+  font-size: inherit;
+  letter-spacing: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* `inset` shorthand (iOS < 14.5, Chrome < 87): spell out the four sides */
+.rsvp-open:after { top: -40%; right: auto; bottom: -40%; left: -65%; }
+.rl-overlay,
+.rl-overlay .rl-bg,
+.rl-overlay canvas { top: 0; right: 0; bottom: 0; left: 0; }
+
+/* `aspect-ratio` (iOS < 15): reserve the same height another way */
+@supports not (aspect-ratio: 1 / 1) {
+  .story-gallery-portrait::before { content: ""; display: block; padding-top: 133.87%; }
+  .countdown.scene { min-height: calc(100vw * 1672 / 941); }
+}
+
+/* flex `gap` arrived together with `inset` in Safari 14.1 */
+@supports not (inset: 0) {
+  .event-meta > * { margin: 0 18px 8px 0; }
+}
+
+/* `overflow: clip` (iOS < 16, Chrome < 90): stop the page panning sideways
+   without turning <main> into a scroll box, which would break the stacked cards */
+@supports not (overflow: clip) {
+  .events .couple-scene { width: 100% !important; margin-left: 0 !important; margin-right: 0 !important; }
+}
+
+/* contact line sits over the temple drawing on phones: give it a soft backing */
+.rsvp-card .rsvp-contact {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: rgba(250, 236, 210, .9);
+  box-shadow: 0 0 0 1px rgba(160, 108, 36, .25);
+}
+.rsvp-card .rsvp-contact a { white-space: nowrap; }
+.rsvp-card a.rsvp-open { white-space: nowrap; }
+@media (max-width: 360px) {
+  .rsvp-card a.rsvp-open { font-size: 14.5px; padding: 11px 18px; }
+  .rsvp-card .rsvp-contact { font-size: 13px; padding: 4px 12px; }
+}

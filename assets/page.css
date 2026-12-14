@@ -1,0 +1,428 @@
+
+/* every string on this page is Devanagari: give the whole page the Hindi serif */
+.hero-copy h1, .hero-copy span, .hero-copy p,
+.blessing, .blessing span, .opening, .invitation h2,
+.invitation-side, .invitation-person-name, .invitation-lineage, .invitation-connector, .events-heading,
+.event-overlay h3, .event-meta, .event-meta span, .event-venue,
+.story-eyebrow, .story-subtitle, .story-title, .story-body,
+.rsvp-card h2, .rsvp-card p, .rsvp-card a.rsvp-open, .rsvp-contact,
+.social-hashtag, .social-hashtag-static, .countdown h2, .countdown-grid span,
+footer a, footer span {
+  font-family: 'Noto Serif Devanagari', 'Playfair Local', Georgia, serif !important;
+}
+.social-hashtag, .social-hashtag-static, .countdown-grid strong, footer a { font-family: 'Playfair Local', 'Noto Serif Devanagari', Georgia, serif !important; }
+/* Hindi-content additions on top of the ram-mandir template styles */
+
+/* keep sections visible; the template's own JS set these motion vars */
+.reveal { --motion-opacity: 1; --motion-y: 0px; --motion-scale: 1; }
+
+.invitation-side {
+  margin: 18px 0 0;
+  font-family: 'Jost Local', 'Noto Serif Devanagari', sans-serif;
+  font-size: 14px;
+  letter-spacing: .18em;
+  color: #a0742c;
+}
+.invitation-person-name {
+  font-family: 'Noto Serif Devanagari', Georgia, serif !important;
+  font-size: clamp(2rem, 3.4vw, 3.4rem) !important;
+  line-height: 1.35 !important;
+  letter-spacing: 0 !important;
+}
+.invitation-lineage { font-size: clamp(1rem, 1.15vw, 1.2rem) !important; line-height: 1.7 !important; }
+.invitation-lineage p + p { margin-top: 6px; }
+.invitation-lineage b { font-weight: 400; color: #96682a; }
+.invitation-connector { font-family: 'Noto Serif Devanagari', Georgia, serif; }
+
+.rsvp-card .rsvp-contact {
+  display: block;
+  margin-top: 14px;
+  font-family: 'Noto Serif Devanagari', Georgia, serif;
+  font-size: 14px;
+  color: #6d4a33;
+}
+.rsvp-card a.rsvp-open {
+  display: inline-block;
+  text-decoration: none;
+  font-family: 'Jost Local', 'Noto Serif Devanagari', sans-serif !important;
+  letter-spacing: .03em;
+  font-size: 16px;
+}
+.rsvp-card .rsvp-open + .rsvp-contact { color: #6d4a33; }
+
+.event-overlay h3 { font-family: 'Noto Serif Devanagari', Georgia, serif; line-height: 1.35; }
+.event-meta { font-family: 'Noto Serif Devanagari', Georgia, serif; }
+
+.story-eyebrow, .story-subtitle, .story-title { font-family: 'Noto Serif Devanagari', Georgia, serif; }
+.story-body { font-family: 'Noto Serif Devanagari', Georgia, serif; }
+
+.countdown h2 { font-family: 'Noto Serif Devanagari', Georgia, serif; }
+.countdown-grid strong { font-family: 'Playfair Local', 'Noto Serif Devanagari', Georgia, serif; }
+
+.social-hashtag-static { font-family: 'Playfair Local', 'Noto Serif Devanagari', Georgia, serif; }
+
+footer a, footer span { font-family: 'Noto Serif Devanagari', Georgia, serif; letter-spacing: .02em; }
+footer a { text-transform: none; }
+
+@media (max-width: 700px) {
+  .hero-copy span { font-size: 13px !important; letter-spacing: .16em !important; }
+  .hero-copy p { font-size: 11.5px !important; letter-spacing: .1em !important; }
+  .blessing, .blessing span { font-size: 14px; }
+  .invitation-person-name { font-size: clamp(1.6rem, 7vw, 2rem) !important; }
+  .invitation-lineage { font-size: clamp(.8rem, 3.2vw, .95rem) !important; }
+  .invitation-side { font-size: 11px; margin-top: 10px; }
+  .event-overlay h3 { font-size: clamp(24px, 7vw, 34px) !important; line-height: 1.3; }
+  .event-meta { font-size: 13px; }
+  .story-eyebrow { font-size: 20px !important; }
+  .story-subtitle { font-size: 26px !important; }
+  .story-title { font-size: clamp(30px, 9vw, 44px) !important; }
+  .rsvp-card h2 { font-size: clamp(24px, 7vw, 32px) !important; }
+  .countdown h2 { font-size: clamp(26px, 8vw, 40px) !important; }
+  .social-hashtag-static { font-size: clamp(20px, 6.4vw, 28px) !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ls-fade-up { opacity: 1 !important; transform: none !important; animation: none !important; }
+}
+
+/* One typeface for the whole page: Tiro Devanagari Hindi
+   (Tiro Typeworks / Indigo Project, SIL OFL 1.1), Devanagari + Latin. */
+@font-face {
+  font-family: 'Tiro Devanagari Hindi';
+  src: url('../all-invite/ram-mandir/resources/fonts/tiro-devanagari-hindi-deva.woff2') format('woff2');
+  font-weight: 400; font-style: normal; font-display: swap;
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B09;
+}
+@font-face {
+  font-family: 'Tiro Devanagari Hindi';
+  src: url('../all-invite/ram-mandir/resources/fonts/tiro-devanagari-hindi-latin-ext.woff2') format('woff2');
+  font-weight: 400; font-style: normal; font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Tiro Devanagari Hindi';
+  src: url('../all-invite/ram-mandir/resources/fonts/tiro-devanagari-hindi-latin.woff2') format('woff2');
+  font-weight: 400; font-style: normal; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+html[lang] body,
+html[lang] body *,
+html[lang='hi'] .hero-copy h1,
+html[lang='hi'] .hero-copy > span,
+html[lang='hi'] .invitation-person-name,
+html[lang='hi'] .invitation-copy h2,
+html[lang='hi'] .event-overlay h3,
+html[lang='hi'] .story-panel-copy h2,
+html[lang='hi'] .countdown h2,
+html[lang='hi'] .rsvp-card h2,
+html[lang] .rsvp-card a.rsvp-open {
+  font-family: 'Tiro Devanagari Hindi', serif !important;
+}
+/* Tiro has one weight; letter-spacing would break the Devanagari headline bar */
+html[lang='hi'] .hero-copy h1,
+html[lang='hi'] .hero-copy > span,
+html[lang='hi'] .hero-copy > p,
+html[lang='hi'] .invitation-person-name,
+html[lang='hi'] .blessing,
+html[lang='hi'] .blessing span,
+html[lang='hi'] .invitation-side {
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+html[lang='hi'] .blessing span { white-space: pre-line; line-height: 1.6; }
+html[lang='hi'] .blessing { font-size: clamp(20px, 2.2vw, 30px); margin-bottom: 40px; }
+html[lang='hi'] .hero-copy h1 {
+  font-size: clamp(48px, 6.6vw, 92px) !important;
+  line-height: 1.45 !important;
+}
+html[lang='hi'] .hero-copy > span {
+  font-size: clamp(24px, 2.4vw, 34px) !important;
+  margin: 10px 0 14px;
+}
+@media (max-width: 700px) {
+  html[lang='hi'] .hero-copy h1 { font-size: clamp(32px, 10.4vw, 46px) !important; }
+  html[lang='hi'] .hero-copy > span { font-size: 20px !important; margin: 2px 0 6px; }
+  html[lang='hi'] .invitation-person-name { font-size: clamp(30px, 9vw, 40px) !important; }
+  html[lang='hi'] .blessing { font-size: 15px; margin-bottom: 14px; }
+}
+
+
+/* Rangoli loader text: site font, no letter-spacing on Hindi, footer credit as three even lines */
+html[lang] .rl-overlay .rl-tagline {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.65;
+  letter-spacing: 0;
+  opacity: .85;
+}
+html[lang] .rl-overlay .rl-tagline .rl-name:first-child { font-size: 17px; color: #f0c674; }
+html[lang] .rl-overlay .rl-tagline .rl-join { font-size: 1em; opacity: 1; }
+
+/* बहुभोज card: eyebrow line, venue label, address and contact lines */
+.event-overlay .event-eyebrow {
+  margin: 0 0 4px;
+  color: var(--event-ink, #30291f);
+  font-size: clamp(15px, 1.6vw, 19px);
+  line-height: 1.5;
+  opacity: .88;
+}
+.event-card-reception .event-overlay h3 { margin-bottom: 12px; }
+/* only the bottom 20% of this card is blurred: the dancing couple stays sharp;
+   a soft light outline keeps the words readable over the picture */
+.event-card-reception .event-progressive-blur { display: block; height: 20%; }
+.event-video-card.event-card-reception { --event-ink: #3f1250; }
+.event-card-reception .event-overlay,
+.event-card-reception .event-overlay > *,
+.event-card-reception .event-overlay .event-meta > * {
+  text-shadow:
+    0 0 1px #fffaf0, 0 0 2px #fffaf0, 0 0 3px #fffaf0, 0 0 5px #fffaf0,
+    0 0 9px rgba(255, 250, 240, .95), 0 0 16px rgba(255, 250, 240, .85);
+}
+.event-card-reception .event-overlay .event-meta { font-weight: 700; }
+.event-meta .event-label,
+.event-meta .event-note,
+.event-meta .event-contact { flex-basis: 100%; }
+.event-meta .event-label { margin-top: 2px; font-size: .95em; opacity: .9; }
+.event-meta .event-venue { line-height: 1.45; }
+.event-meta .event-note { margin-top: -6px; font-size: .92em; }
+.event-meta .event-contact { margin-top: 4px; font-size: .86em; line-height: 1.55; opacity: .92; }
+.event-meta .event-contact a { color: inherit; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+@media (max-width: 700px) {
+  .event-card-reception .event-overlay { padding-top: 18px; padding-bottom: 20px; }
+  .event-card-reception .event-overlay h3 { font-size: clamp(40px, 11vw, 56px); margin-bottom: 8px; }
+}
+
+/* ============ आशीर्वाद page: closing request + family lists inside the arch ============
+   The artwork is in three pieces scaled together: the top (Ram emblem, arch), a plain
+   middle band that repeats to fit the text, and the bottom (peacocks, lotus border).
+   Paddings are % of the panel width, so they track the artwork at every size. */
+.ashirwad.scene {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  padding: 0;
+  background: #4b0f18;
+}
+.ashirwad-panel {
+  position: relative;
+  width: min(100%, 1100px);
+  margin: 0 auto;
+  padding: 38.5% 0 29%;
+  background-color: #efe3cc;
+  background-image:
+    url(../all-invite/ram-mandir/resources/assets/generated/story-panel-top.jpg),
+    url(../all-invite/ram-mandir/resources/assets/generated/story-panel-bottom.jpg),
+    url(../all-invite/ram-mandir/resources/assets/generated/story-panel-mid.jpg);
+  background-size: 100% auto, 100% auto, 100% auto;
+  background-position: center top, center bottom, center top;
+  background-repeat: no-repeat, no-repeat, repeat-y;
+}
+.ashirwad-copy {
+  width: 58%;
+  margin: 0 auto;
+  color: #3e1f12;
+  text-align: center;
+}
+.ashirwad-plea {
+  margin: 0 0 clamp(34px, 4vw, 54px);
+  padding: clamp(22px, 2.6vw, 36px) clamp(16px, 2.4vw, 34px);
+  border: 1px solid rgba(160, 108, 36, .45);
+  border-radius: 18px;
+  background: rgba(255, 248, 232, .55);
+  box-shadow: inset 0 0 0 5px rgba(255, 248, 232, .5), inset 0 0 0 6px rgba(160, 108, 36, .22);
+}
+.ashirwad-plea p {
+  margin: 14px 0;
+  color: #6a1420;
+  font-size: clamp(21px, 2.35vw, 31px);
+  line-height: 1.75;
+  text-wrap: balance;
+}
+.ashirwad-ornament {
+  position: relative;
+  display: block;
+  width: min(70%, 260px);
+  height: 12px;
+  margin: 0 auto;
+  background: linear-gradient(90deg, transparent, #b07c2c 30%, #b07c2c 70%, transparent) center / 100% 1px no-repeat;
+}
+.ashirwad-ornament::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  margin: -5px 0 0 -5px;
+  border: 1px solid #b07c2c;
+  background: #f7ecd6;
+  -webkit-transform: rotate(45deg);
+  transform: rotate(45deg);
+}
+.ashirwad-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-gap: clamp(20px, 3vw, 40px);
+  gap: clamp(20px, 3vw, 40px);
+  margin-bottom: clamp(30px, 3.6vw, 46px);
+}
+.ashirwad .family-title {
+  margin: 0 0 10px;
+  color: #8a4b12;
+  font-weight: 400;
+  font-size: clamp(22px, 2.3vw, 31px);
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+.ashirwad .family-group p {
+  margin: 0;
+  font-size: clamp(16px, 1.55vw, 21px);
+  line-height: 1.8;
+  text-wrap: balance;
+}
+.ashirwad .family-group .nm { white-space: nowrap; }
+.ashirwad .family-group-wide::before {
+  content: "";
+  display: block;
+  width: 160px;
+  height: 1px;
+  margin: 0 auto clamp(26px, 3vw, 40px);
+  background: linear-gradient(90deg, transparent, #b07c2c, transparent);
+}
+@media (max-width: 700px) {
+  /* crop the side borders a little so the text column is wider on phones */
+  .ashirwad-panel {
+    padding: 55% 0 37%;
+    background-size: 125% auto, 125% auto, 125% auto;
+  }
+  .ashirwad-copy { width: 80%; }
+  .ashirwad-plea { max-width: 92%; margin: 0 auto 28px; padding: 18px 12px; border-radius: 14px; }
+  .ashirwad-plea p { margin: 10px 0; font-size: 18.5px; line-height: 1.75; }
+  .ashirwad-pair { grid-template-columns: 1fr; gap: 28px; margin-bottom: 28px; }
+  .ashirwad .family-title { font-size: 21px; margin-bottom: 6px; }
+  .ashirwad .family-group p { font-size: 15.5px; line-height: 1.75; }
+}
+
+/* Invitation page: centre the text vertically in the artwork's clear ivory area
+   (rows 400-1290 of the 941 x 1672 artwork). The artwork is drawn with `cover`,
+   so its scale is max(width/941, height/1672) and any overflow is cropped equally
+   top and bottom; the paddings below follow that at every screen width.
+   Auto margins centre the text but never push it above the panel if it is taller. */
+html[lang='hi'] .invitation.scene {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding-top: calc(max(100vw * 400 / 941, 612px) - (max(100vw * 1672 / 941, 2558px) - 2558px) / 2);
+  padding-bottom: calc(2558px - max(100vw * 1290 / 941, 1974px) + (max(100vw * 1672 / 941, 2558px) - 2558px) / 2);
+}
+html[lang='hi'] .invitation.scene .invitation-copy {
+  margin: auto;
+  padding-top: 0 !important;
+}
+@media (max-width: 700px) {
+  html[lang='hi'] .invitation.scene {
+    padding-top: calc(max(100vw * 400 / 941, 196px) - (max(100vw * 1672 / 941, 820px) - 820px) / 2);
+    padding-bottom: calc(820px - max(100vw * 1290 / 941, 633px) + (max(100vw * 1672 / 941, 820px) - 820px) / 2);
+  }
+}
+
+/* Family credit sits on the temple steps at the foot of the countdown artwork
+   (steps span about 80-90% of the artwork's height) */
+.countdown.scene { position: relative; }
+.countdown .countdown-credit {
+  position: absolute;
+  top: 84.5%;
+  left: 50%;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  width: max-content;
+  max-width: 92%;
+  box-sizing: border-box;
+  padding: 12px 28px 13px;
+  border: 1.5px solid #d4a85a;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #7c1828 0%, #5a0f1c 100%);
+  box-shadow: 0 12px 30px rgba(58, 8, 16, .38), inset 0 0 0 4px rgba(244, 217, 156, .16);
+  text-align: center;
+  -webkit-transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%);
+}
+.countdown .countdown-credit a {
+  color: #f6d27a;
+  font-size: clamp(19px, 2.7vw, 36px);
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: 0;
+  text-transform: none;
+  text-decoration: none;
+}
+.countdown .countdown-credit span {
+  color: #fbeed2;
+  font-weight: 700;
+  font-size: clamp(13.5px, 1.75vw, 23px);
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+/* RSVP: full contact details under the WhatsApp button */
+.rsvp-card div.rsvp-contact {
+  display: block;
+  max-width: 520px;
+  margin: 16px auto 0;
+  padding: 10px 18px;
+  border-radius: 16px;
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+.rsvp-card div.rsvp-contact p { margin: 0; }
+.rsvp-card div.rsvp-contact b { color: #5a1a0e; font-weight: 700; }
+@media (max-width: 360px) {
+  .rsvp-card div.rsvp-contact { font-size: 13px; padding: 8px 12px; }
+}
+
+/* auto-scroll button, bottom right, styled like the music button */
+.auto-scroll {
+  position: fixed;
+  right: 20px;
+  bottom: 24px;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, .62);
+  border-radius: 50%;
+  color: #fff;
+  background: #d9b97a;
+  box-shadow: 0 10px 28px rgba(35, 15, 8, .28);
+  cursor: pointer;
+}
+.auto-scroll svg { width: 22px; height: 22px; fill: currentColor; }
+.auto-scroll .as-play { display: none; }
+.auto-scroll.paused .as-play { display: block; }
+.auto-scroll.paused .as-pause { display: none; }
+@media (max-width: 700px) {
+  .auto-scroll { right: 16px; width: 48px; height: 48px; }
+}
+
+/* Loader -> page: draw the page underneath the loader (instead of hiding it) so
+   nothing has to appear all at once when the rangoli bursts, and hold the hero's
+   entrance until then: the names blur in and the temple rises as the loader fades. */
+html.rl-loading body > :not(.rl-overlay) { visibility: visible !important; }
+html.rl-loading .hero-copy > *,
+html.rl-loading .hero.scene .hero-temple {
+  opacity: 0 !important;
+  -webkit-animation: none !important;
+  animation: none !important;
+}
+.hero-copy > .ls-fade-up.ls-fade-up-visible {
+  -webkit-animation: heroTextReveal 1.3s cubic-bezier(.16, 1, .3, 1) calc(var(--fade-up-delay, 0ms) * 2 + 250ms) both;
+  animation: heroTextReveal 1.3s cubic-bezier(.16, 1, .3, 1) calc(var(--fade-up-delay, 0ms) * 2 + 250ms) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-copy > .ls-fade-up.ls-fade-up-visible { -webkit-animation: none; animation: none; opacity: 1; }
+}
