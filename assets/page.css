@@ -426,3 +426,28 @@ html.rl-loading .hero.scene .hero-temple {
 @media (prefers-reduced-motion: reduce) {
   .hero-copy > .ls-fade-up.ls-fade-up-visible { -webkit-animation: none; animation: none; opacity: 1; }
 }
+
+/* music button: solid gold circle with a white ♫, matching the auto-scroll button */
+.music-player.music-minimal {
+  left: 20px;
+  bottom: 24px;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, .62);
+  background: #d9b97a;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: 0 10px 28px rgba(35, 15, 8, .28);
+}
+.music-player.music-minimal .music-play {
+  width: 52px;
+  height: 52px;
+  color: #fff;
+}
+.music-player.music-minimal .music-play svg { width: 24px; height: 24px; }
+@media (max-width: 700px) {
+  .music-player.music-minimal { left: 16px; }
+  .music-player.music-minimal,
+  .music-player.music-minimal .music-play { width: 48px; height: 48px; }
+}

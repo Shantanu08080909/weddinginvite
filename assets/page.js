@@ -153,7 +153,7 @@
     var ramp = Math.min(1, (now - (auto.began || now)) / 2500);        // ease in over 2.5 s
     ramp = ramp * ramp * (3 - 2 * ramp);
     if (!auto.began) auto.began = now;
-    auto.pos += Math.max(36, window.innerHeight * 0.06) * ramp * dt / 1000; // about 50 px a second on a phone
+    auto.pos += Math.max(54, window.innerHeight * 0.09) * ramp * dt / 1000; // about 75 px a second on a phone
     var end = maxScroll();
     if (auto.pos >= end - 1) { window.scrollTo(0, end); stopAuto(); return; }
     window.scrollTo(0, auto.pos);
@@ -178,7 +178,7 @@
     showAutoState();
   }
   function guestActivity(e) {
-    if (e && e.target && e.target.closest && e.target.closest('.auto-scroll')) return;
+    if (e && e.target && e.target.closest && e.target.closest('.auto-scroll, .music-player')) return;
     if (auto.on) stopAuto();
     clearTimeout(auto.idle);
     if (!auto.userOff) auto.idle = setTimeout(function () { startAuto(false); }, 6000);
@@ -206,13 +206,40 @@
   var player = document.querySelector('.music-player');
   if (player) {
     var audio = player.querySelector('audio');
-    player.querySelector('.music-play').addEventListener('click', function () {
-      if (audio.paused) {
-        var started = audio.play();
-        if (started && started.catch) started.catch(function () { player.classList.remove('playing'); });
-        player.classList.add('playing');
-      }
-      else { audio.pause(); player.classList.remove('playing'); }
+    var playBtn = player.querySelector('.music-play');
+    var guestPaused = false, starting = false;
+    var showPlaying = function (on) {
+      if (on) player.classList.add('playing'); else player.classList.remove('playing');
+      playBtn.setAttribute('aria-label', on ? 'संगीत रोकें' : 'संगीत चलाएँ');
+    };
+    var startMusic = function (done) {
+      if (starting) return;
+      starting = true;
+      var finish = function (ok) { starting = false; showPlaying(ok); if (done) done(ok); };
+      var started;
+      try { started = audio.play(); } catch (e) { finish(false); return; }
+      if (started && started.then) started.then(function () { finish(true); }, function () { finish(false); });
+      else setTimeout(function () { finish(!audio.paused); }, 0);
+    };
+    playBtn.addEventListener('click', function () {
+      if (audio.paused) { guestPaused = false; startMusic(); }
+      else { guestPaused = true; audio.pause(); showPlaying(false); }
     });
+
+    // Phones and most browsers only allow sound after the guest taps something,
+    // so: try to start the song straight away (works where the browser allows
+    // it), and otherwise start it on the first tap anywhere on the page or the
+    // loading screen. A guest who pauses it with the button is never overridden.
+    var gestures = ['pointerup', 'touchend', 'click', 'keydown'];
+    var disarm = function () {
+      gestures.forEach(function (name) { document.removeEventListener(name, onFirstTap, true); });
+    };
+    var onFirstTap = function (e) {
+      if (e.target && e.target.closest && e.target.closest('.music-player')) return; // the button handles itself
+      if (guestPaused || !audio.paused) { disarm(); return; }
+      startMusic(function (ok) { if (ok) disarm(); });   // a scroll's touchend may not count: stay armed until it plays
+    };
+    gestures.forEach(function (name) { document.addEventListener(name, onFirstTap, true); });
+    startMusic(function (ok) { if (ok) disarm(); });
   }
 })();
